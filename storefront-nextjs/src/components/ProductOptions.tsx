@@ -108,6 +108,13 @@ export default function ProductOptions({ product }: ProductOptionsProps) {
     availableSizesForSelectedColor,
   ]);
 
+  const minPrice = useMemo(() => {
+    const prices = product.variants
+      .map((variant) => variant.price)
+      .filter((price) => price > 0);
+    return prices.length > 0 ? Math.min(...prices) : null;
+  }, [product.variants]);
+
   const featuredImage = useMemo(() => {
     const galleryImage = product.product_images?.find((img) =>
       Boolean(resolveImageSrc(img)),
@@ -275,9 +282,9 @@ export default function ProductOptions({ product }: ProductOptionsProps) {
         )}
 
         <div className="text-3xl font-bold mb-6">
-          {selectedVariant
-            ? `S/ ${selectedVariant.price.toFixed(2)}`
-            : "Selecciona las opciones"}
+          {minPrice !== null
+            ? `Desde S/ ${minPrice.toFixed(2)}`
+            : "Consultar precio"}
         </div>
 
         <button

@@ -143,7 +143,9 @@ export default function ProductCard({
             )}
             <h3 className="product-card-name line-clamp-2">{product.name}</h3>
             <span className="product-card-price">
-              {minPrice > 0 ? `S/ ${minPrice.toFixed(2)}` : "Consultar precio"}
+              {minPrice > 0
+                ? `Desde S/ ${minPrice.toFixed(2)}`
+                : "Consultar precio"}
             </span>
           </div>
         </div>
