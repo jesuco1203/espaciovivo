@@ -87,7 +87,7 @@ export default function CheckoutPage() {
             {cartItems.map((item) => (
               <div key={item.id} className="flex items-center py-4">
                 <Image
-                  src={item.image || "https://placehold.co/100x100"}
+                  src={item.image || "/placeholder-600x600.svg"}
                   alt={item.name}
                   width={80}
                   height={80}

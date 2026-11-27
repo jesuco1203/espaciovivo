@@ -61,7 +61,7 @@ export default function CartModal() {
             {cartItems.map((item) => (
               <div key={item.id} className="flex items-center gap-4 mb-4">
                 <Image
-                  src={item.image || "https://placehold.co/100x100"}
+                  src={item.image || "/placeholder-600x600.svg"}
                   alt={item.name}
                   width={80}
                   height={80}
