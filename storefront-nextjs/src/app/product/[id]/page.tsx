@@ -2,6 +2,7 @@ import { createClient } from "@/lib/supabase/server";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import ProductOptions from "@/components/ProductOptions";
+import ProductFaq, { productFaqSchema } from "@/components/ProductFaq";
 
 const SITE_URL = "https://espaciovivo.vip";
 
@@ -120,6 +121,8 @@ export default async function ProductPage({ params }: Props) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
       <ProductOptions product={product} />
+      <ProductFaq productName={product.name} category={product.category} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(productFaqSchema(product.name, product.category)) }} />
     </div>
   );
 }

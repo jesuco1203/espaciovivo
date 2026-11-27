@@ -7,6 +7,7 @@ import { useWishlist } from "@/context/WishlistContext"; // Import useWishlist
 import { FiHeart } from "react-icons/fi"; // Import heart icon
 import { resolveImageSrc, PLACEHOLDER } from "@/lib/images";
 import MadeToMeasureBadge from "./MadeToMeasureBadge";
+import { SITE, whatsappUrl } from "@/lib/site";
 
 // Corrected types based on user's schema
 type Variant = {
@@ -23,6 +24,7 @@ type Product = {
   id: number;
   name: string;
   description: string | null;
+  category?: string | null;
   image_url: string | null;
   storage_key: string | null;
   product_images: { storage_key: string | null; image_url?: string | null }[];
@@ -107,6 +109,13 @@ export default function ProductOptions({ product }: ProductOptionsProps) {
     selectedSize,
     availableSizesForSelectedColor,
   ]);
+
+  const minPrice = useMemo(() => {
+    const prices = product.variants
+      .map((variant) => variant.price)
+      .filter((price) => price > 0);
+    return prices.length > 0 ? Math.min(...prices) : null;
+  }, [product.variants]);
 
   const featuredImage = useMemo(() => {
     const galleryImage = product.product_images?.find((img) =>
@@ -233,6 +242,19 @@ export default function ProductOptions({ product }: ProductOptionsProps) {
           {product.description}
         </p>
 
+        <section className="mb-7 rounded-lg border border-[#d8d0c4] bg-[#fbfaf7] p-5">
+          <h2 className="title-font mb-3 text-xl">Ficha técnica</h2>
+          <dl className="grid gap-2 text-sm text-gray-600">
+            <div><dt className="inline font-semibold text-gray-800">Fabricación: </dt><dd className="inline">A medida</dd></div>
+            <div><dt className="inline font-semibold text-gray-800">Material: </dt><dd className="inline">{product.category?.toLowerCase().includes("mamp") ? "Vidrio templado" : product.category?.toLowerCase().includes("metal") ? "Acero y metal" : "Vidrio y espejo"}</dd></div>
+            <div><dt className="inline font-semibold text-gray-800">Medidas: </dt><dd className="inline">{selectedVariant?.size || "A medida"}</dd></div>
+            <div><dt className="inline font-semibold text-gray-800">Acabado: </dt><dd className="inline">{selectedVariant?.color || "Según selección"}</dd></div>
+            <div><dt className="inline font-semibold text-gray-800">Garantía: </dt><dd className="inline">{SITE.warranty}</dd></div>
+            <div><dt className="inline font-semibold text-gray-800">Entrega: </dt><dd className="inline">{SITE.delivery}</dd></div>
+            <div><dt className="inline font-semibold text-gray-800">Instalación: </dt><dd className="inline">En Lima, costo según medidas</dd></div>
+          </dl>
+        </section>
+
         {uniqueColors.length > 0 && (
           <div className="mb-6">
             <h3 className="font-semibold mb-3 text-lg">
@@ -275,9 +297,9 @@ export default function ProductOptions({ product }: ProductOptionsProps) {
         )}
 
         <div className="text-3xl font-bold mb-6">
-          {selectedVariant
-            ? `S/ ${selectedVariant.price.toFixed(2)}`
-            : "Selecciona las opciones"}
+          {minPrice !== null
+            ? `Desde S/ ${minPrice.toFixed(2)}`
+            : "Consultar precio"}
         </div>
 
         <button
@@ -291,6 +313,7 @@ export default function ProductOptions({ product }: ProductOptionsProps) {
         >
           {isAdded ? "¡Añadido al carrito!" : "Añadir al Carrito"}
         </button>
+        <a href={whatsappUrl(`Hola, quiero cotizar "${product.name}"${selectedVariant ? `, variante ${selectedVariant.color ?? ""} ${selectedVariant.size ?? ""}` : ""}.`)} target="_blank" rel="noopener noreferrer" className="mt-3 flex w-full justify-center rounded-full border border-[#1A1A1A] px-6 py-3 font-semibold text-[#1A1A1A] hover:bg-[#F6F3EE]">Cotizar por WhatsApp</a>
       </div>
     </div>
   );
