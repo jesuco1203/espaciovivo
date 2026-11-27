@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { FiArrowLeft } from "react-icons/fi";
+import { whatsappUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Catálogo Espacio Vivo",
+  title: "Catálogo de espejos, mamparas y estructuras a medida",
   description:
-    "Colecciones de espejos, mamparas y estructuras metálicas. Consulta precio por WhatsApp.",
+    "Colecciones de espejos, mamparas de vidrio templado y estructuras metálicas fabricadas a medida en Lima. Cotiza por WhatsApp.",
 };
 
 type Coleccion = {
@@ -74,8 +75,6 @@ const COLECCIONES: Coleccion[] = [
   },
 ];
 
-const WHATSAPP = "51947432228";
-
 /**
  * Proporción real (ancho / alto) de cada archivo.
  *
@@ -136,10 +135,9 @@ function urlImagen(nombre: string) {
 }
 
 function urlWhatsApp(nombre: string) {
-  const texto = encodeURIComponent(
+  return whatsappUrl(
     `Hola, me interesa la colección "${nombre}". ¿Me pasan el precio?`,
   );
-  return `https://api.whatsapp.com/send?phone=${WHATSAPP}&text=${texto}`;
 }
 
 export default function CatalogoPage() {
@@ -170,9 +168,14 @@ export default function CatalogoPage() {
           {COLECCIONES.map((col) => (
             <section key={col.carpeta} id={col.carpeta}>
               <div className="mb-5 flex items-end justify-between gap-4">
-                <h2 className="title-font text-[22px] font-medium leading-tight tracking-tight text-[#1A1A1A]">
-                  {col.nombre}
-                </h2>
+                <div className="flex flex-wrap items-center gap-2">
+                  <h2 className="title-font text-[22px] font-medium leading-tight tracking-tight text-[#1A1A1A]">
+                    {col.nombre}
+                  </h2>
+                  <span className="rounded-full border border-[#B08D57]/45 bg-[#1A1A1A] px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.12em] text-[#E4D2AE]">
+                    A medida
+                  </span>
+                </div>
                 <a
                   href={urlWhatsApp(col.nombre)}
                   target="_blank"
@@ -219,9 +222,7 @@ export default function CatalogoPage() {
             ¿No encuentras lo que buscas? Se fabrica a medida.
           </p>
           <a
-            href={`https://api.whatsapp.com/send?phone=${WHATSAPP}&text=${encodeURIComponent(
-              "Hola, quiero cotizar una pieza a medida.",
-            )}`}
+            href={whatsappUrl("Hola, quiero cotizar una pieza a medida.")}
             target="_blank"
             rel="noopener noreferrer"
             className="mt-5 inline-flex items-center gap-2 rounded-full bg-[#1A1A1A] px-7 py-3.5 text-[13px] uppercase tracking-[0.12em] text-white transition-colors hover:bg-[#B08D57]"

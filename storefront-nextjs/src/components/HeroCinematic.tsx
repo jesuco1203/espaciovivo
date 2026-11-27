@@ -92,7 +92,7 @@ export default function HeroCinematic() {
           </h1>
           <p>
             Diseñamos y fabricamos la pieza exacta que necesitas. Visita técnica
-            sin costo en Huancayo.
+            sin costo en Lima.
           </p>
           <div className="hero-acciones">
             <Link className="hero-btn hero-btn-oro" href="/#contacto">

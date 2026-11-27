@@ -5,8 +5,10 @@ import Image from "next/image";
 import { useCart, type CartItem } from "@/context/CartContext";
 import { useWishlist } from "@/context/WishlistContext";
 import ProductTag from "./ProductTag";
+import MadeToMeasureBadge from "./MadeToMeasureBadge";
 import { FiHeart, FiShoppingCart, FiSearch, FiShare2 } from "react-icons/fi";
 import { resolveImageSrc, PLACEHOLDER } from "@/lib/images";
+import { whatsappUrl } from "@/lib/site";
 
 interface Product {
   id: number;
@@ -130,6 +132,9 @@ export default function ProductCard({
             )}
 
             {product.tag && <ProductTag tag={product.tag} />}
+            <div className="absolute left-2 top-2 z-10">
+              <MadeToMeasureBadge />
+            </div>
             </div>
           </div>
           <div className="flex flex-col px-[15px] pt-[20px] pb-[26px]">
@@ -157,9 +162,9 @@ export default function ProductCard({
           </button>
         ) : (
           <a
-            href={`https://api.whatsapp.com/send?phone=51947432228&text=${encodeURIComponent(
+            href={whatsappUrl(
               `Hola, me interesa la pieza "${product.name}". ¿Me pasan el precio?`,
-            )}`}
+            )}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Consultar precio por WhatsApp"

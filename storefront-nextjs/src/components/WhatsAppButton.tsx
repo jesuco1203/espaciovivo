@@ -3,15 +3,12 @@
 import React from "react";
 import styles from "./WhatsAppButton.module.css";
 import { FaWhatsapp } from "react-icons/fa";
+import { whatsappUrl } from "@/lib/site";
 
 const WhatsAppButton = () => {
-  // Se usa el número que ya estaba en el proyecto
-  const phoneNumber = "51947432228";
-  const whatsappUrl = `https://api.whatsapp.com/send?phone=${phoneNumber}`;
-
   return (
     <a
-      href={whatsappUrl}
+      href={whatsappUrl("Hola, quiero información sobre una pieza a medida.")}
       className={styles.whatsapp_float}
       target="_blank"
       rel="noopener noreferrer"

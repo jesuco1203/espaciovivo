@@ -6,6 +6,7 @@ import { useCart, type CartItem } from "@/context/CartContext";
 import { useWishlist } from "@/context/WishlistContext"; // Import useWishlist
 import { FiHeart } from "react-icons/fi"; // Import heart icon
 import { resolveImageSrc, PLACEHOLDER } from "@/lib/images";
+import MadeToMeasureBadge from "./MadeToMeasureBadge";
 
 // Corrected types based on user's schema
 type Variant = {
@@ -224,6 +225,9 @@ export default function ProductOptions({ product }: ProductOptionsProps) {
               fill={isWishlisted(product.id) ? "currentColor" : "none"}
             />
           </button>
+        </div>
+        <div className="mb-4">
+          <MadeToMeasureBadge size="detail" />
         </div>
         <p className="text-gray-600 mb-6 leading-relaxed">
           {product.description}

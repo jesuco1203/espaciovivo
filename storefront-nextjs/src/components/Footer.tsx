@@ -1,3 +1,5 @@
+import { SITE, whatsappUrl } from "@/lib/site";
+
 export default function Footer() {
   return (
     <footer id="contacto" className="bg-[#1A1A1A] text-white pt-16 pb-8">
@@ -6,8 +8,8 @@ export default function Footer() {
           <div>
             <h3 className="title-font text-xl font-bold mb-4">Espacio Vivo</h3>
             <p className="text-gray-400 mb-4">
-              Espejos, vidrio y estructuras metálicas. Piezas fabricadas a
-              medida para espacios que se habitan.
+              Espejos, vidrio y estructuras metálicas a medida. Piezas hechas
+              para espacios que se habitan.
             </p>
             <div className="flex space-x-4">
               <a
@@ -29,8 +31,11 @@ export default function Footer() {
                 <i className="fab fa-pinterest-p"></i>
               </a>
               <a
-                href="#"
+                href={whatsappUrl("Hola, quiero información sobre una pieza a medida.")}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="text-gray-400 hover:text-white transition-slow"
+                aria-label="WhatsApp de Espacio Vivo"
               >
                 <i className="fab fa-whatsapp"></i>
               </a>
@@ -41,26 +46,26 @@ export default function Footer() {
             <ul className="space-y-2">
               <li>
                 <a
-                  href="#"
+                  href="/catalogo"
                   className="text-gray-400 hover:text-white transition-slow"
                 >
-                  Todos los productos
+                  Catálogo completo
                 </a>
               </li>
               <li>
                 <a
-                  href="#"
+                  href="/cotizar"
                   className="text-gray-400 hover:text-white transition-slow"
                 >
-                  Nuevos lanzamientos
+                  Cotizar a medida
                 </a>
               </li>
               <li>
                 <a
-                  href="#"
+                  href="/#productos"
                   className="text-gray-400 hover:text-white transition-slow"
                 >
-                  Ofertas
+                  Ver productos
                 </a>
               </li>
             </ul>
@@ -70,7 +75,7 @@ export default function Footer() {
             <ul className="space-y-2">
               <li>
                 <a
-                  href="#"
+                  href="/#nosotros"
                   className="text-gray-400 hover:text-white transition-slow"
                 >
                   Sobre nosotros
@@ -78,18 +83,20 @@ export default function Footer() {
               </li>
               <li>
                 <a
-                  href="#"
+                  href="/cotizar#preguntas"
                   className="text-gray-400 hover:text-white transition-slow"
                 >
-                  Blog
+                  Preguntas frecuentes
                 </a>
               </li>
               <li>
                 <a
-                  href="#"
+                  href={whatsappUrl("Hola, quiero información sobre garantía y envíos.")}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="text-gray-400 hover:text-white transition-slow"
                 >
-                  Preguntas frecuentes
+                  Envíos y garantía
                 </a>
               </li>
             </ul>
@@ -111,19 +118,34 @@ export default function Footer() {
             <ul className="space-y-2 text-gray-400">
               <li className="flex items-start">
                 <i className="fas fa-map-marker-alt mt-1 mr-3"></i>
-                <span>Huancayo, Junín, Perú</span>
+                <span>
+                  {SITE.addressLine}
+                  <span className="block text-xs text-gray-500">
+                    {SITE.coverage}
+                  </span>
+                </span>
               </li>
               <li className="flex items-center">
                 <i className="fas fa-phone-alt mr-3"></i>
-                <span>+51 947 432 228</span>
+                <a
+                  href={`tel:${SITE.phoneE164}`}
+                  className="hover:text-white transition-slow"
+                >
+                  {SITE.phoneDisplay}
+                </a>
               </li>
               <li className="flex items-center">
                 <i className="fas fa-envelope mr-3"></i>
-                <span>hola@espaciovivo.vip</span>
+                <a
+                  href={`mailto:${SITE.email}`}
+                  className="hover:text-white transition-slow"
+                >
+                  {SITE.email}
+                </a>
               </li>
               <li className="flex items-center">
                 <i className="fas fa-clock mr-3"></i>
-                <span>L-V: 9:00 - 19:00</span>
+                <span>{SITE.hours}</span>
               </li>
             </ul>
           </div>

@@ -6,6 +6,7 @@ import Image from "next/image";
 import HeroCinematic from "@/components/HeroCinematic";
 import MainContent from "./MainContent";
 import { useUI } from "@/context/UIContext";
+import { SITE } from "@/lib/site";
 
 interface Product {
   id: number;
@@ -78,8 +79,8 @@ export default function HomePageContent({ products }: HomePageContentProps) {
             Piezas que <em>cambian</em> una habitación
           </h2>
           <p className="product-section-lead">
-            Espejos, mamparas y estructuras metálicas. Todo fabricado en Lima,
-            con medidas a pedido y acabados que resisten la humedad.
+            Espejos, mamparas y estructuras metálicas a medida. Fabricación en
+            Lima, con medidas a pedido y acabados que resisten la humedad.
           </p>
         </div>
       </section>
@@ -93,7 +94,7 @@ export default function HomePageContent({ products }: HomePageContentProps) {
             <div className="flex flex-col md:flex-row-reverse items-center md:items-start gap-8">
               <div className="w-full md:w-1/2 space-y-4">
                 <h2 className="title-font text-3xl font-bold">
-                  Fabricantes de Diseño
+                  Fabricación a medida
                 </h2>
                 <p className="text-gray-600">
                   Desde 2010, nos especializamos en la fabricación de productos
@@ -126,7 +127,7 @@ export default function HomePageContent({ products }: HomePageContentProps) {
                     <div>
                       <h4 className="font-bold">Envío Rápido</h4>
                       <p className="text-gray-600 text-sm">
-                        Entrega en 2-5 días
+                        Entrega en {SITE.delivery}
                       </p>
                     </div>
                   </div>
@@ -135,10 +136,9 @@ export default function HomePageContent({ products }: HomePageContentProps) {
                       <i className="fas fa-headset text-xl"></i>
                     </div>
                     <div>
-                      <h4 className="font-bold">Soporte 24/7</h4>
+                      <h4 className="font-bold">Garantía</h4>
                       <p className="text-gray-600 text-sm">
-                        Estamos para ayudarte
-                      </p>
+                        {SITE.warranty} en tu pieza</p>
                     </div>
                   </div>
                 </div>
@@ -146,7 +146,7 @@ export default function HomePageContent({ products }: HomePageContentProps) {
               <div className="relative w-full md:w-1/2 md:pl-8 aspect-[4/3] overflow-hidden rounded-2xl shadow-lg">
                 <Image
                   src="/images/nosotros/nosotros.webp"
-                  alt="Nuestra tienda"
+                  alt="Inspiración de interiorismo para espacios a medida"
                   fill
                   style={{ objectFit: "cover" }}
                   sizes="(min-width: 768px) 50vw, 100vw"
@@ -358,16 +358,39 @@ export default function HomePageContent({ products }: HomePageContentProps) {
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             "@context": "https://schema.org",
-            "@type": "LocalBusiness",
-            name: "Espacio Vivo",
+            "@type": "HomeGoodsStore",
+            "@id": `${SITE.url}/#business`,
+            name: SITE.name,
+            description:
+              "Espejos, mamparas de vidrio templado y estructuras metálicas a medida en Lima, con envíos a todo el Perú.",
+            url: SITE.url,
+            telephone: SITE.phoneDisplay,
+            email: SITE.email,
+            image: `${SITE.url}/logo.png`,
             address: {
               "@type": "PostalAddress",
-              addressLocality: "Huancayo",
-              addressRegion: "Junín",
-              addressCountry: "PE",
+              addressLocality: SITE.city,
+              addressRegion: SITE.region,
+              addressCountry: SITE.country,
             },
-            url: "https://espaciovivo.vip",
-            telephone: "+51 947 432 228",
+            areaServed: [
+              { "@type": "City", name: "Lima" },
+              { "@type": "Country", name: "Perú" },
+            ],
+            openingHoursSpecification: [
+              {
+                "@type": "OpeningHoursSpecification",
+                dayOfWeek: [
+                  "Monday",
+                  "Tuesday",
+                  "Wednesday",
+                  "Thursday",
+                  "Friday",
+                ],
+                opens: "09:00",
+                closes: "19:00",
+              },
+            ],
           }),
         }}
       />

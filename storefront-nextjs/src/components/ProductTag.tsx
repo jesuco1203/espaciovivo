@@ -9,7 +9,8 @@ export default function ProductTag({ tag }: ProductTagProps) {
     const lowerCaseTag = tagName.toLowerCase();
     switch (lowerCaseTag) {
       case "a medida":
-        return { color: "bg-black", text: "A medida" };
+        // El sello "Fabricado a medida" ya se muestra en todas las piezas.
+        return null;
       case "15% dcto":
         return { color: "bg-blue-500", text: tagName };
       case "producto nuevo":
@@ -19,7 +20,9 @@ export default function ProductTag({ tag }: ProductTagProps) {
     }
   };
 
-  const { color: colorClass, text: displayText } = getTagInfo(tag);
+  const info = getTagInfo(tag);
+  if (!info) return null;
+  const { color: colorClass, text: displayText } = info;
 
   return (
     <div

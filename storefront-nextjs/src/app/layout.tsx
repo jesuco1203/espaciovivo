@@ -8,6 +8,7 @@ import WhatsAppButton from "@/components/WhatsAppButton";
 import CartModal from "@/components/CartModal";
 import ScrollReveal from "@/components/ScrollReveal";
 import { Providers } from "@/context/Providers";
+import { SITE } from "@/lib/site";
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -17,16 +18,20 @@ const poppins = Poppins({
 });
 
 export const metadata: Metadata = {
-  title: "Espacio Vivo | Espejos, Vidrio y Estructuras Metálicas",
+  metadataBase: new URL(SITE.url),
+  title:
+    "Espacio Vivo | Espejos y Mamparas a Medida en Lima",
   description:
-    "Espejos, mamparas de vidrio templado y estructuras metálicas a medida en Huancayo. Fabricación propia y acabados que resisten la humedad.",
+    "Espejos, mamparas de vidrio templado y estructuras metálicas a medida en Lima. Cotiza por WhatsApp, entrega en 3 a 7 días y envíos a todo el Perú.",
+  alternates: { canonical: "/" },
   icons: {
     icon: "/favicon.svg",
   },
   openGraph: {
-    title: "Espacio Vivo | Espejos, Vidrio y Estructuras Metálicas",
+    title:
+      "Espacio Vivo | Espejos y Mamparas a Medida en Lima",
     description:
-      "Espejos, mamparas de vidrio templado y estructuras metálicas a medida en Huancayo.",
+      "Espejos, mamparas de vidrio templado y estructuras metálicas fabricadas a medida en Lima. Envíos a todo el Perú.",
     type: "website",
   },
 };
@@ -39,7 +44,6 @@ export default function RootLayout({
   return (
     <html lang="es">
       <head>
-        <link rel="canonical" href="https://espaciovivo.vip" />
         <link
           rel="stylesheet"
           href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
