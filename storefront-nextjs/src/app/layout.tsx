@@ -36,6 +36,18 @@ export const metadata: Metadata = {
   },
 };
 
+const organizationJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": `${SITE.url}/#organization`,
+  name: SITE.name,
+  url: SITE.url,
+  logo: `${SITE.url}/favicon.svg`,
+  email: SITE.email,
+  telephone: SITE.phoneE164,
+  sameAs: [],
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -53,6 +65,12 @@ export default function RootLayout({
           href="https://unpkg.com/swiper/swiper-bundle.min.css"
         />
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(organizationJsonLd),
+          }}
+        />
         {/* Marca el documento como "con JavaScript" antes de pintar.
             Sin esta clase, el CSS no oculta nada: si JS falla, el
             contenido se ve completo en lugar de quedar en blanco. */}
