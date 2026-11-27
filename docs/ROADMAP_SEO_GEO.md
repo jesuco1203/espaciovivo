@@ -60,10 +60,17 @@
 
 ## 2. Fases
 
+### Estado de despliegue
+
+- Fase 0, 1, 2 y 3 publicadas en `main` (merge `1b622e4`) y desplegadas en producción.
+- Verificado en vivo: 8 rutas nuevas responden 200, sitemap con 45 URLs, robots con bloqueos,
+  fichas con "Ficha técnica", "Cotizar por WhatsApp", "Desde S/" y `FAQPage`.
+- Sin afirmaciones de "fabricantes" / "fabricación propia" en producción.
+
 ### Fase 0 — Técnica ✅ (completada)
 Canonical, metadatos, noindex, sitemap, schema, llms.txt, teléfono y mercado.
 
-### Fase 1 — Fundaciones técnicas restantes (Luna)
+### Fase 1 — Fundaciones técnicas restantes ✅ (completada)
 
 | # | Tarea | Criterio de aceptación |
 |---|---|---|
@@ -72,7 +79,7 @@ Canonical, metadatos, noindex, sitemap, schema, llms.txt, teléfono y mercado.
 | 1.3 | JSON-LD `Organization` en `layout.tsx` + `sameAs` vacío preparado para redes. | Script válido en todas las páginas. |
 | 1.4 | `robots.ts`: bloquear `/api/`, `/checkout`, `/order-confirmation`, `/wishlist`, `/search`. | Página `robots.txt` correcta. |
 
-### Fase 2 — Arquitectura de contenido (Luna)
+### Fase 2 — Arquitectura de contenido ✅ (completada)
 
 | # | Tarea | Criterio |
 |---|---|---|
@@ -86,7 +93,7 @@ Canonical, metadatos, noindex, sitemap, schema, llms.txt, teléfono y mercado.
 | 2.8 | `/garantia` (1 año). | Texto concreto. |
 | 2.9 | Sitemap actualizado con las nuevas rutas. | 38+ URLs. |
 
-### Fase 3 — Fichas de producto (Luna)
+### Fase 3 — Fichas de producto ✅ (completada)
 
 | # | Tarea | Criterio |
 |---|---|---|
@@ -94,7 +101,7 @@ Canonical, metadatos, noindex, sitemap, schema, llms.txt, teléfono y mercado.
 | 3.2 | Bloque FAQ por producto (4 preguntas) con `FAQPage` JSON-LD por producto. | Schema válido. |
 | 3.3 | CTA secundaria “Cotizar por WhatsApp” en la ficha. | Enlace con mensaje precargado. |
 
-### Fase 4 — GEO (motores generativos) (Luna)
+### Fase 4 — GEO (motores generativos)
 
 | # | Tarea | Criterio |
 |---|---|---|
@@ -102,13 +109,27 @@ Canonical, metadatos, noindex, sitemap, schema, llms.txt, teléfono y mercado.
 | 4.2 | Actualizar `llms.txt` con nuevas URLs. | Completo. |
 | 4.3 | Revisar que cada página tenga respuesta directa en los primeros 2 párrafos. | Checklist. |
 
-### Fase 5 — Redes sociales (requiere acceso a navegador del usuario)
+**Estado:** 4.1 y 4.3 cubiertos por el prop `cantable` de `CategoryLanding`. 4.2 pendiente:
+`llms.txt` aún lista solo las URLs antiguas.
+
+### Fase 5 — Redes sociales
+
+**Hecho:**
+- Página de Facebook **Espacio Vivo** creada (ID `61596919354952`), categoría Mueblería.
+- Sitio, teléfono +51 983 724 711 (PE +51), email hola@espaciovivo.vip, horario "no disponible".
+- Portada con el logo real (arco + hoja) y presentación con propuesta de valor.
+- **No se usó `logo.png` del proyecto**: ese archivo es de la marca anterior "DECO ESTILOS".
+
+**Pendiente / bloqueado:**
+- Foto de perfil: el menú de acciones de Facebook no abre de forma fiable por automatización. Sustituir `logo.png` en el repo por el logo nuevo para evitar reusar la marca vieja.
+- Handle de Instagram: `@espaciovivo`, `@espaciovivo.pe`, `@espaciovivo.deco` tomados. `@espaciovivo.vip` y `@espaciovivo.peru` devuelven "página no encontrada". Requiere crear cuenta nueva desde el perfil personal (verificación por email/teléfono).
+- `sameAs` del JSON-LD `Organization` sigue vacío hasta tener las URLs.
 
 | # | Tarea | Criterio |
 |---|---|---|
-| 5.1 | Verificar disponibilidad de `@espaciovivo.vip`, `@espaciovivo.peru`, `@espaciovivo`. | Decidido el handle. |
-| 5.2 | Crear página de Facebook + perfil de Instagram. | Ambas activas con bio y enlace `wa.me/51983724711`. |
-| 5.3 | Completar `sameAs` en el JSON-LD `Organization`. | Enlazado. |
+| 5.1 | Verificar disponibilidad de `@espaciovivo.vip`, `@espaciovivo.peru`, `@espaciovivo`. | `espaciovivo.vip` y `.peru` libres. |
+| 5.2 | Crear perfil de Instagram y conectar con la página de Facebook. | Activa con bio y `wa.me/51983724711`. |
+| 5.3 | Completar `sameAs` en JSON-LD `Organization`. | Enlazado. |
 | 5.4 | Primer calendario de contenido (4 semanas). | Documento `docs/SOCIAL_CALENDAR.md`. |
 
 ### Fase 6 — Analítica y Search Console (requiere acción del usuario)
