@@ -18,6 +18,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: "", priority: 1 },
     { path: "/catalogo", priority: 0.9 },
     { path: "/cotizar", priority: 0.9 },
+    { path: "/espejos-a-medida-lima", priority: 0.9 },
+    { path: "/mamparas-de-bano-lima", priority: 0.9 },
+    { path: "/estructuras-metalicas-lima", priority: 0.9 },
+    { path: "/nosotros", priority: 0.6 },
+    { path: "/preguntas-frecuentes", priority: 0.7 },
+    { path: "/envios-y-cobertura", priority: 0.6 },
+    { path: "/garantia", priority: 0.6 },
   ];
 
   const productUrls = (products ?? []).map((product: { id: number }) => ({
