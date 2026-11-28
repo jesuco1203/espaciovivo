@@ -19,6 +19,9 @@ const poppins = Poppins({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
+  verification: {
+    google: "CS_SRHdXPFZDTh2xca5GYRGHN9bZtg0fhHnOBLzutEc",
+  },
   title:
     "Espacio Vivo | Espejos y Mamparas a Medida en Lima",
   description:
