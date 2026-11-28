@@ -132,13 +132,19 @@ Canonical, metadatos, noindex, sitemap, schema, llms.txt, teléfono y mercado.
 | 5.3 | Completar `sameAs` en JSON-LD `Organization`. | Enlazado. |
 | 5.4 | Primer calendario de contenido (4 semanas). | Documento `docs/SOCIAL_CALENDAR.md`. |
 
-### Fase 6 — Analítica y Search Console (requiere acción del usuario)
+### Fase 6 — Analítica y Search Console
+
+**Hecho:**
+- Propiedad **`espaciovivo.vip` verificada** en Google Search Console con la cuenta `incatron4@gmail.com`.
+- Verificación triple: registro TXT en Porkbun, meta etiqueta y archivo HTML en el sitio.
+- `sitemap.xml` enviado (45 URLs). El estado mostrará "No se ha podido obtener" hasta que Google lo procese.
+- DNS del dominio gestionado en **Porkbun** (no en Cloudflare).
 
 | # | Tarea | Criterio |
 |---|---|---|
-| 6.1 | Verificación DNS en Google Search Console. | Propiedad verificada. |
-| 6.2 | Enviar sitemap. | Procesado. |
-| 6.3 | GA4 con eventos `whatsapp_click`, `phone_click`, `cotizar_submit`. | Eventos registrados. |
+| 6.1 | Verificación DNS en Google Search Console. | ✅ Propiedad verificada. |
+| 6.2 | Enviar sitemap. | ✅ Enviado el 27 nov 2026. |
+| 6.3 | GA4 con eventos `whatsapp_click`, `phone_click`, `cotizar_submit`. | Pendiente: requiere crear la propiedad GA4. |
 
 ### Fase 7 — Ads y captación (después de las anteriores)
 
