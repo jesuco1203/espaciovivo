@@ -109,8 +109,7 @@ Canonical, metadatos, noindex, sitemap, schema, llms.txt, teléfono y mercado.
 | 4.2 | Actualizar `llms.txt` con nuevas URLs. | Completo. |
 | 4.3 | Revisar que cada página tenga respuesta directa en los primeros 2 párrafos. | Checklist. |
 
-**Estado:** 4.1 y 4.3 cubiertos por el prop `cantable` de `CategoryLanding`. 4.2 pendiente:
-`llms.txt` aún lista solo las URLs antiguas.
+**Estado:** 4.1 y 4.3 cubiertos por el prop `cantable` de `CategoryLanding`. 4.2 ✅ completado: `llms.txt` ya lista las 3 landings, nosotros, envíos, garantía, FAQ y las fichas.
 
 ### Fase 5 — Redes sociales
 
@@ -145,6 +144,22 @@ Canonical, metadatos, noindex, sitemap, schema, llms.txt, teléfono y mercado.
 | 6.1 | Verificación DNS en Google Search Console. | ✅ Propiedad verificada. |
 | 6.2 | Enviar sitemap. | ✅ Enviado el 27 nov 2026. |
 | 6.3 | GA4 con eventos `whatsapp_click`, `phone_click`, `cotizar_submit`. | Pendiente: requiere crear la propiedad GA4. |
+
+#### Lectura real de los avisos de Search Console (3 dic 2026)
+
+Los 6 correos de `sc-noreply@google.com` llegaron a `incatron4@gmail.com` el 27–29 nov.
+Diagnóstico con evidencia de la UI de GSC:
+
+| Aviso | URLs | Qué era | Acción |
+|---|---|---|---|
+| 3 problemas de `Fragmentos de productos` | 4 de 27 | Las 4 piezas sin precio emitían `Product` sin `offers`/`review`/`aggregateRating` (crítico). | ✅ Esas 4 emiten `Service`. Las 23 con precio mantienen `Product`. |
+| 3 problemas de `Fichas de comerciantes` | 4 | Faltaba `image` (crítico) y `shippingDetails` + `hasMerchantReturnPolicy` (mejoras). | ✅ Agregados al `Offer`. |
+| `Bloqueada por robots.txt` | 5 | `/api/`, `/checkout`, `/order-confirmation`, `/wishlist`, `/search`. Es intencional. | Sin acción: son rutas funcionales. |
+| `Descubierta: actualmente sin indexar` | 15 | **Causa raíz: las 6 páginas nuevas no tenían un solo enlace interno.** Solo existían en el sitemap. | ✅ Footer enlaza landings + info y el home tiene bloque de especialidades. |
+| `Rastreada: actualmente sin indexar` | 10 | 9 fuentes `.woff2` y `/favicon.ico`. Ruido de assets estáticos. | Sin acción. |
+| `Mejora la presencia` + bienvenida | — | Onboarding de la propiedad. | Informativo. |
+
+**No se agregó `aggregateRating` ni `review`**: son mejoras no críticas y no hay reseñas reales verificables. Inventarlas viola las políticas de Google y arriesga una acción manual.
 
 ### Fase 7 — Ads y captación (después de las anteriores)
 
