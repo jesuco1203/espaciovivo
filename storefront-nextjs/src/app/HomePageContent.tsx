@@ -157,6 +157,55 @@ export default function HomePageContent({ products }: HomePageContentProps) {
           </div>
         </section>
       )}
+      <section className="py-16 bg-[#EFEBE3]">
+        <div className="container mx-auto px-4">
+          <h2 className="title-font text-3xl font-bold text-center mb-4">
+            Especialidades a medida
+          </h2>
+          <p className="text-gray-600 text-center max-w-2xl mx-auto mb-12">
+            Cada tipo de pieza tiene su propia guía: medidas, materiales,
+            acabados y tiempos de entrega en Lima.
+          </p>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <Link
+              href="/espejos-a-medida-lima"
+              className="bg-white p-8 rounded-2xl shadow-sm hover:shadow-md transition-slow"
+            >
+              <i className="fas fa-square text-2xl text-amber-500 mb-4"></i>
+              <h3 className="title-font text-xl font-bold mb-2">
+                Espejos a medida
+              </h3>
+              <p className="text-gray-600 text-sm">
+                Sin marco, con marco de metal, con LED y de cuerpo entero.
+              </p>
+            </Link>
+            <Link
+              href="/mamparas-de-bano-lima"
+              className="bg-white p-8 rounded-2xl shadow-sm hover:shadow-md transition-slow"
+            >
+              <i className="fas fa-shower text-2xl text-amber-500 mb-4"></i>
+              <h3 className="title-font text-xl font-bold mb-2">
+                Mamparas de baño
+              </h3>
+              <p className="text-gray-600 text-sm">
+                Vidrio templado de 8 mm y 10 mm, corredizas, plegables y fijas.
+              </p>
+            </Link>
+            <Link
+              href="/estructuras-metalicas-lima"
+              className="bg-white p-8 rounded-2xl shadow-sm hover:shadow-md transition-slow"
+            >
+              <i className="fas fa-layer-group text-2xl text-amber-500 mb-4"></i>
+              <h3 className="title-font text-xl font-bold mb-2">
+                Estructuras metálicas
+              </h3>
+              <p className="text-gray-600 text-sm">
+                Repisas, paneles de acero y herrería decorativa a medida.
+              </p>
+            </Link>
+          </div>
+        </div>
+      </section>
         <section className="py-16">
           <div className="container mx-auto px-4">
             <h2 className="title-font text-3xl font-bold text-center mb-12">

@@ -4,7 +4,7 @@ export default function Footer() {
   return (
     <footer id="contacto" className="bg-[#1A1A1A] text-white pt-16 pb-8">
       <div className="container mx-auto px-4">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+        <div className="grid grid-cols-1 md:grid-cols-5 gap-8 mb-12">
           <div>
             <h3 className="title-font text-xl font-bold mb-4">Espacio Vivo</h3>
             <p className="text-gray-400 mb-4">
@@ -71,11 +71,40 @@ export default function Footer() {
             </ul>
           </div>
           <div>
+            <h4 className="font-bold mb-4">Especialidades</h4>
+            <ul className="space-y-2">
+              <li>
+                <a
+                  href="/espejos-a-medida-lima"
+                  className="text-gray-400 hover:text-white transition-slow"
+                >
+                  Espejos a medida en Lima
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/mamparas-de-bano-lima"
+                  className="text-gray-400 hover:text-white transition-slow"
+                >
+                  Mamparas de baño en Lima
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/estructuras-metalicas-lima"
+                  className="text-gray-400 hover:text-white transition-slow"
+                >
+                  Estructuras metálicas
+                </a>
+              </li>
+            </ul>
+          </div>
+          <div>
             <h4 className="font-bold mb-4">Información</h4>
             <ul className="space-y-2">
               <li>
                 <a
-                  href="/#nosotros"
+                  href="/nosotros"
                   className="text-gray-400 hover:text-white transition-slow"
                 >
                   Sobre nosotros
@@ -83,7 +112,7 @@ export default function Footer() {
               </li>
               <li>
                 <a
-                  href="/cotizar#preguntas"
+                  href="/preguntas-frecuentes"
                   className="text-gray-400 hover:text-white transition-slow"
                 >
                   Preguntas frecuentes
@@ -91,12 +120,18 @@ export default function Footer() {
               </li>
               <li>
                 <a
-                  href={whatsappUrl("Hola, quiero información sobre garantía y envíos.")}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href="/envios-y-cobertura"
                   className="text-gray-400 hover:text-white transition-slow"
                 >
-                  Envíos y garantía
+                  Envíos y cobertura
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/garantia"
+                  className="text-gray-400 hover:text-white transition-slow"
+                >
+                  Garantía de 1 año
                 </a>
               </li>
             </ul>
