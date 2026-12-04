@@ -366,7 +366,7 @@ export default function HomePageContent({ products }: HomePageContentProps) {
             url: SITE.url,
             telephone: SITE.phoneDisplay,
             email: SITE.email,
-            image: `${SITE.url}/logo.png`,
+            image: `${SITE.url}/favicon.svg`,
             address: {
               "@type": "PostalAddress",
               addressLocality: SITE.city,

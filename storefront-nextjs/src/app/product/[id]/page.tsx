@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import ProductOptions from "@/components/ProductOptions";
 import ProductFaq, { productFaqSchema } from "@/components/ProductFaq";
+import { getPublicFromStorageKey, PLACEHOLDER } from "@/lib/images";
 
 const SITE_URL = "https://espaciovivo.vip";
 
@@ -31,6 +32,28 @@ function lowestPrice(variants: { price: number }[] | null) {
     .filter((p) => Number.isFinite(p) && p > 0);
   if (prices.length === 0) return null;
   return Math.min(...prices);
+}
+
+function absoluteImage(product: {
+  image_url: string | null;
+  storage_key: string | null;
+  product_images?: { storage_key: string | null; image_url?: string | null }[];
+}) {
+  const gallery = (product.product_images ?? [])
+    .map(
+      (img) =>
+        getPublicFromStorageKey(img.storage_key) ?? img.image_url ?? null,
+    )
+    .find((src) => src && !src.includes(PLACEHOLDER));
+
+  const src =
+    getPublicFromStorageKey(product.storage_key) ??
+    product.image_url ??
+    gallery ??
+    null;
+
+  if (!src || src.includes(PLACEHOLDER)) return null;
+  return src.startsWith("http") ? src : `${SITE_URL}${src}`;
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -67,28 +90,56 @@ export default async function ProductPage({ params }: Props) {
   }
 
   const from = lowestPrice(product.variants);
-  const productJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Product",
-    name: product.name,
-    description: product.description ?? undefined,
-    category: product.category ?? undefined,
-    sku: String(product.id),
-    brand: { "@type": "Brand", name: "Espacio Vivo" },
-    url: `${SITE_URL}/product/${product.id}`,
-    ...(from
-      ? {
-          offers: {
-            "@type": "Offer",
-            priceCurrency: "PEN",
-            price: from,
-            availability: "https://schema.org/InStock",
-            url: `${SITE_URL}/product/${product.id}`,
-            seller: { "@type": "Organization", name: "Espacio Vivo" },
-          },
-        }
-      : {}),
-  };
+  const image = absoluteImage(product);
+  const isQuoteOnly = from === null;
+  const url = `${SITE_URL}/product/${product.id}`;
+
+  /**
+   * Si la pieza no tiene precio, no es un Product con Offer: es un servicio
+   * de fabricación a medida que se cotiza. Un Product sin offers/review/
+   * aggregateRating es inválido para Google y genera errores críticos cada
+   * semana. En ese caso se emite Service, que describe correctamente la
+   * cotización.
+   */
+  const productJsonLd = isQuoteOnly
+    ? {
+        "@context": "https://schema.org",
+        "@type": "Service",
+        name: product.name,
+        description: product.description ?? undefined,
+        category: product.category ?? undefined,
+        serviceType: product.category ?? "Pieza a medida",
+        url,
+        ...(image ? { image: [image] } : {}),
+        provider: {
+          "@type": "Organization",
+          name: "Espacio Vivo",
+          url: SITE_URL,
+        },
+        areaServed: [
+          { "@type": "City", name: "Lima" },
+          { "@type": "Country", name: "Perú" },
+        ],
+      }
+    : {
+        "@context": "https://schema.org",
+        "@type": "Product",
+        name: product.name,
+        description: product.description ?? undefined,
+        category: product.category ?? undefined,
+        sku: String(product.id),
+        brand: { "@type": "Brand", name: "Espacio Vivo" },
+        url,
+        ...(image ? { image: [image] } : {}),
+        offers: {
+          "@type": "Offer",
+          priceCurrency: "PEN",
+          price: from,
+          availability: "https://schema.org/InStock",
+          url,
+          seller: { "@type": "Organization", name: "Espacio Vivo" },
+        },
+      };
 
   const breadcrumbJsonLd = {
     "@context": "https://schema.org",
@@ -105,7 +156,7 @@ export default async function ProductPage({ params }: Props) {
         "@type": "ListItem",
         position: 3,
         name: product.name,
-        item: `${SITE_URL}/product/${product.id}`,
+        item: url,
       },
     ],
   };
@@ -122,7 +173,12 @@ export default async function ProductPage({ params }: Props) {
       />
       <ProductOptions product={product} />
       <ProductFaq productName={product.name} category={product.category} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(productFaqSchema(product.name, product.category)) }} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(productFaqSchema(product.name, product.category)),
+        }}
+      />
     </div>
   );
 }
