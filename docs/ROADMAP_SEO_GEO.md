@@ -161,6 +161,10 @@ Diagnóstico con evidencia de la UI de GSC:
 
 **No se agregó `aggregateRating` ni `review`**: son mejoras no críticas y no hay reseñas reales verificables. Inventarlas viola las políticas de Google y arriesga una acción manual.
 
+**Verificación en producción (3 dic 2026):** se recorrieron los 35 productos del sitemap contra el HTML servido: 31 emiten `Product` con `offers` + `image` + `shippingDetails` + `hasMerchantReturnPolicy`, y 4 emiten `Service`. 0 fallas.
+
+**Correo de marca:** se creó el reenvío `contacto@espaciovivo.vip → incatron4@gmail.com` en Porkbun (el `hola@` existente sigue yendo a `incatron@gmail.com`).
+
 ### Fase 7 — Ads y captación (después de las anteriores)
 
 Search Ads geolocalizados por distrito, retargeting y medición de costo por lead de WhatsApp.
