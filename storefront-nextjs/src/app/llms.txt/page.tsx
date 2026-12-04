@@ -38,6 +38,8 @@ export default function LlmsTxt() {
 - Correo: ${SITE.email}
 - Sitio: ${SITE.url}
 - Horario de atención: ${SITE.hours}
+- Instagram: ${SITE.instagram}
+- Facebook: ${SITE.facebook}
 
 ## Páginas principales
 - ${SITE.url}/

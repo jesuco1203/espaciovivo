@@ -120,16 +120,23 @@ Canonical, metadatos, noindex, sitemap, schema, llms.txt, teléfono y mercado.
 - **No se usó `logo.png` del proyecto**: ese archivo es de la marca anterior "DECO ESTILOS".
 
 **Pendiente / bloqueado:**
-- Foto de perfil: el menú de acciones de Facebook no abre de forma fiable por automatización. Sustituir `logo.png` en el repo por el logo nuevo para evitar reusar la marca vieja.
-- Handle de Instagram: `@espaciovivo`, `@espaciovivo.pe`, `@espaciovivo.deco` tomados. `@espaciovivo.vip` y `@espaciovivo.peru` devuelven "página no encontrada". Requiere crear cuenta nueva desde el perfil personal (verificación por email/teléfono).
-- `sameAs` del JSON-LD `Organization` sigue vacío hasta tener las URLs.
+- Foto de perfil de Facebook: el menú de acciones no abre de forma fiable por automatización; queda como paso manual de 10 segundos.
+- `public/logo.png` sigue siendo el logo antiguo "DECO ESTILOS". Ya no lo referencia ninguna página, pero conviene reemplazar el archivo por el logo nuevo.
+- `sameAs` del JSON-LD `Organization` ✅ completado con Instagram y Facebook.
 
 | # | Tarea | Criterio |
 |---|---|---|
-| 5.1 | Verificar disponibilidad de `@espaciovivo.vip`, `@espaciovivo.peru`, `@espaciovivo`. | `espaciovivo.vip` y `.peru` libres. |
-| 5.2 | Crear perfil de Instagram y conectar con la página de Facebook. | Activa con bio y `wa.me/51983724711`. |
-| 5.3 | Completar `sameAs` en JSON-LD `Organization`. | Enlazado. |
+| 5.1 | Verificar disponibilidad de `@espaciovivo.vip`, `@espaciovivo.peru`, `@espaciovivo`. | ✅ `espaciovivo.vip` libre y registrado. |
+| 5.2 | Crear perfil de Instagram y conectar con la página de Facebook. | ✅ Creado y convertido en perfil de empresa. Vincular a la página de Facebook queda pendiente: exige iniciar sesión con la cuenta de Facebook dueña de la página. |
+| 5.3 | Completar `sameAs` en JSON-LD `Organization`. | ✅ Instagram + Facebook, verificado en producción. |
 | 5.4 | Primer calendario de contenido (4 semanas). | Documento `docs/SOCIAL_CALENDAR.md`. |
+
+**Cuenta de Instagram (3 dic 2026):**
+- Handle `@espaciovivo.vip`, nombre "Espacio Vivo", categoría "Artículos para el hogar", perfil de empresa.
+- Correo de registro: `contacto@espaciovivo.vip` (reenvío en Porkbun a `incatron4@gmail.com`).
+- Bio publicada con cobertura, plazo, garantía y `wa.me/51983724711`.
+- Foto de perfil: logo nuevo (arco + hoja), convertido desde `public/favicon.svg`.
+- El campo "Sitio web" del perfil solo se puede editar desde la app móvil de Instagram.
 
 ### Fase 6 — Analítica y Search Console
 
