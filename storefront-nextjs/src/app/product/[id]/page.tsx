@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import ProductOptions from "@/components/ProductOptions";
 import ProductFaq, { productFaqSchema } from "@/components/ProductFaq";
 import { getPublicFromStorageKey, PLACEHOLDER } from "@/lib/images";
+import { SITE } from "@/lib/site";
 
 const SITE_URL = "https://espaciovivo.vip";
 
@@ -134,10 +135,44 @@ export default async function ProductPage({ params }: Props) {
         offers: {
           "@type": "Offer",
           priceCurrency: "PEN",
+          /** El precio del catálogo es el mínimo: cada pieza se cotiza. */
           price: from,
           availability: "https://schema.org/InStock",
           url,
+          priceValidUntil: `${new Date().getFullYear() + 1}-12-31`,
           seller: { "@type": "Organization", name: "Espacio Vivo" },
+          /** Envío y entrega: la instalación va incluida en Lima y el costo
+              se informa en la cotización, tal como el resto del sitio. */
+          shippingDetails: {
+            "@type": "OfferShippingDetails",
+            shippingDestination: {
+              "@type": "DefinedRegion",
+              addressCountry: "PE",
+            },
+            deliveryTime: {
+              "@type": "ShippingDeliveryTime",
+              handlingTime: {
+                "@type": "QuantitativeValue",
+                minValue: 1,
+                maxValue: 2,
+                unitCode: "DAY",
+              },
+              transitTime: {
+                "@type": "QuantitativeValue",
+                minValue: 2,
+                maxValue: 5,
+                unitCode: "DAY",
+              },
+            },
+          },
+          hasMerchantReturnPolicy: {
+            "@type": "MerchantReturnPolicy",
+            applicableCountry: "PE",
+            returnPolicyCategory:
+              "https://schema.org/MerchantReturnNotPermitted",
+            merchantReturnDays: 0,
+            description: `Piezas fabricadas a medida. La garantía de ${SITE.warranty} cubre fabricación e instalación.`,
+          },
         },
       };
 
