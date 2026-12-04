@@ -23,6 +23,9 @@ export const SITE = {
   delivery: "3 a 7 días",
   warranty: "1 año",
   hours: "L-V: 9:00 - 19:00",
+  /** Perfiles oficiales. Se usan en sameAs del JSON-LD y en el footer. */
+  instagram: "https://www.instagram.com/espaciovivo.vip/",
+  facebook: "https://www.facebook.com/profile.php?id=61596919354952",
 } as const;
 
 /**

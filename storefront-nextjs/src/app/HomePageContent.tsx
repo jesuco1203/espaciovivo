@@ -349,10 +349,12 @@ export default function HomePageContent({ products }: HomePageContentProps) {
               </div>
               <div className="text-center mt-8">
                 <a
-                  href="#"
+                  href={SITE.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="inline-flex items-center text-amber-500 hover:text-amber-600 font-medium"
                 >
-                  <i className="fab fa-instagram mr-2 text-xl"></i> @espaciovivo
+                  <i className="fab fa-instagram mr-2 text-xl"></i> @espaciovivo.vip
                 </a>
               </div>
             </div>

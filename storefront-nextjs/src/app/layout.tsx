@@ -48,7 +48,7 @@ const organizationJsonLd = {
   logo: `${SITE.url}/favicon.svg`,
   email: SITE.email,
   telephone: SITE.phoneE164,
-  sameAs: [],
+  sameAs: [SITE.instagram, SITE.facebook],
 };
 
 export default function RootLayout({

@@ -13,22 +13,22 @@ export default function Footer() {
             </p>
             <div className="flex space-x-4">
               <a
-                href="#"
+                href={SITE.facebook}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="text-gray-400 hover:text-white transition-slow"
+                aria-label="Facebook de Espacio Vivo"
               >
                 <i className="fab fa-facebook-f"></i>
               </a>
               <a
-                href="#"
+                href={SITE.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="text-gray-400 hover:text-white transition-slow"
+                aria-label="Instagram de Espacio Vivo"
               >
                 <i className="fab fa-instagram"></i>
-              </a>
-              <a
-                href="#"
-                className="text-gray-400 hover:text-white transition-slow"
-              >
-                <i className="fab fa-pinterest-p"></i>
               </a>
               <a
                 href={whatsappUrl("Hola, quiero información sobre una pieza a medida.")}
