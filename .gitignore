@@ -39,3 +39,6 @@ TEST_WRITE.txt
 
 # supabase temp
 supabase/.temp/
+
+# Piezas sociales generadas localmente (no se versionan)
+.social-build/
