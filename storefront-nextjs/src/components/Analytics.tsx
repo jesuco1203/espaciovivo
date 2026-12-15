@@ -68,7 +68,8 @@ export default function Analytics() {
 
   useEffect(() => {
     if (!pathname || pathname.startsWith("/stats")) return;
-    const path = pathname + window.location.search;
+    // Sin query: `?utm=...` fragmentaría la misma página en varias rutas.
+    const path = pathname;
     if (lastPath.current === path) return;
     lastPath.current = path;
     whenReady(() => {
