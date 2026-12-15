@@ -17,6 +17,17 @@ type Props = {
   searchParams: { [key: string]: string | string[] | undefined };
 };
 
+/**
+ * Rutas que se generan en build. Sin esto, Next trata el segmento dinámico
+ * como render por request: la ficha queda en `no-store` aunque declare
+ * `revalidate`. Las piezas nuevas se renderizan igual bajo demanda.
+ */
+export async function generateStaticParams() {
+  const supabase = createPublicClient();
+  const { data } = await supabase.from("products").select("id");
+  return (data ?? []).map((product) => ({ id: String(product.id) }));
+}
+
 async function getProduct(id: string) {
   const supabase = createPublicClient();
   const { data, error } = await supabase
