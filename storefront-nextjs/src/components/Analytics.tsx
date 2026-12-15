@@ -1,19 +1,23 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 
 /**
  * Analítica propia (GoatCounter) servida desde el mismo dominio.
  *
  * Va montada en `/stats` detrás de Traefik, así que no hay peticiones a
- * terceros: ni bloqueadores de anuncios ni cookies de otro origen. El script
- * cuenta la primera vista; las navegaciones internas de Next no recargan la
- * página, por eso se cuentan a mano con el pathname.
+ * terceros: ni bloqueadores de anuncios ni cookies de otro origen.
+ *
+ * `count.js` cuenta la página al cargar por su cuenta. Como Next no recarga
+ * al navegar, se desactiva ese conteo (`no_onload`) y se cuenta una vez por
+ * ruta desde acá: así no hay vistas duplicadas en la primera carga ni
+ * páginas invisibles en las navegaciones internas.
  */
 
 type GoatCounter = {
   count?: (vars: Record<string, unknown>) => void;
+  no_onload?: boolean;
 };
 
 declare global {
@@ -21,6 +25,8 @@ declare global {
     goatcounter?: GoatCounter;
   }
 }
+
+const SCRIPT_ID = "gc-script";
 
 export function trackEvent(event: string, detail?: string) {
   if (typeof window === "undefined") return;
@@ -32,29 +38,46 @@ export function trackEvent(event: string, detail?: string) {
   }
 }
 
+/** Ejecuta el callback en cuanto `count.js` esté disponible. */
+function whenReady(callback: () => void) {
+  if (window.goatcounter?.count) {
+    callback();
+    return;
+  }
+  const script = document.getElementById(SCRIPT_ID) as HTMLScriptElement | null;
+  if (!script) return;
+  script.addEventListener("load", callback, { once: true });
+}
+
 export default function Analytics() {
   const pathname = usePathname();
+  const lastPath = useRef<string | null>(null);
 
   useEffect(() => {
-    if (document.getElementById("gc-script")) return;
+    // `no_onload` tiene que existir antes de que el script se ejecute.
+    window.goatcounter = { ...(window.goatcounter ?? {}), no_onload: true };
+
+    if (document.getElementById(SCRIPT_ID)) return;
     const script = document.createElement("script");
-    script.id = "gc-script";
+    script.id = SCRIPT_ID;
     script.async = true;
     script.src = "/stats/count.js";
-    script.setAttribute("data-goatcounter", "/stats/count");
+    script.dataset.goatcounter = "/stats/count";
     document.head.appendChild(script);
   }, []);
 
   useEffect(() => {
     if (!pathname || pathname.startsWith("/stats")) return;
-    const timer = window.setTimeout(() => {
+    const path = pathname + window.location.search;
+    if (lastPath.current === path) return;
+    lastPath.current = path;
+    whenReady(() => {
       try {
-        window.goatcounter?.count?.({ path: pathname });
+        window.goatcounter?.count?.({ path });
       } catch {
         // silencio: la analítica es opcional
       }
-    }, 300);
-    return () => window.clearTimeout(timer);
+    });
   }, [pathname]);
 
   // Un solo listener para todos los CTA: los enlaces de WhatsApp están
@@ -65,16 +88,16 @@ export default function Analytics() {
       const anchor = target?.closest?.("a") as HTMLAnchorElement | null;
       const href = anchor?.getAttribute("href") ?? "";
       if (href.includes("wa.me") || href.includes("api.whatsapp.com")) {
-        trackEvent("whatsapp", pathname || "/");
+        trackEvent("whatsapp", window.location.pathname);
         return;
       }
       const marked = target?.closest?.("[data-track]") as HTMLElement | null;
       const label = marked?.dataset.track;
-      if (label) trackEvent(label, pathname || "/");
+      if (label) trackEvent(label, window.location.pathname);
     };
     document.addEventListener("click", onClick, true);
     return () => document.removeEventListener("click", onClick, true);
-  }, [pathname]);
+  }, []);
 
   return null;
 }
