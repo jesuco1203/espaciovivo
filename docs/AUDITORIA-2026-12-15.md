@@ -244,3 +244,52 @@ de cierre y baja el ida y vuelta con Djanira.
 - **Reseñas o `aggregateRating` inventados.** Riesgo de penalización y de
   reputación, y contradice la política de no inventar prueba social.
 - **Google Business Profile.** Sin local verificable, no procede.
+
+---
+
+## Anexo — Fase A ejecutada (15 dic, noche)
+
+### Hallazgo que cambió el diagnóstico
+
+`orders` y `contacts` tienen **RLS que rechaza al rol anon**, y el servidor
+solo tiene la anon key (`SUPABASE_SERVICE_ROLE_KEY` no está en ningún env).
+Es decir: el checkout y el newsletter **nunca pudieron guardar una sola fila**;
+devolvían 500 desde el primer día. No era un bug de formulario — es que no
+había dónde escribir.
+
+### Qué se hizo
+
+| Cambio | Archivo |
+|---|---|
+| `/checkout` es ahora solicitud de cotización: valida, guarda contacto, arma mensaje y abre WhatsApp | `src/app/checkout/page.tsx` |
+| API nueva que valida y registra cada lead en el log; lista para `LEAD_WEBHOOK_URL` | `src/app/api/quote/route.ts`, `src/lib/quote.ts` |
+| `/order-confirmation/*` redirige a `/checkout` (ya no hay pedido que confirmar) | `src/app/order-confirmation/[orderId]/page.tsx` |
+| Analítica self-hosted en el mismo dominio, con eventos del embudo | `src/components/Analytics.tsx` + contenedor `espacio-stats` |
+| Cliente de Supabase sin cookies: home, ficha, landings y sitemap dejaron de ser dinámicos | `src/lib/supabase/public.ts` |
+| Fichas con `generateStaticParams`: 35 páginas en build | `src/app/product/[id]/page.tsx` |
+| Umbral de precio: un relleno de S/ 1.00 se lee como "Consultar precio" y no emite oferta | `src/lib/price.ts` |
+| Fuera testimonios inventados (María, Carlos, Laura) y el newsletter que comía correos | `src/app/HomePageContent.tsx` |
+| `/api/newsletter` eliminado | — |
+
+### Medido después del deploy
+
+| Ruta | Antes | Ahora |
+|---|---|---|
+| `/` | `private, no-store` | `s-maxage=300` + `HIT` |
+| `/product/1` | `private, no-store` | `s-maxage=300` + `HIT` |
+| `/mamparas-de-bano-lima` | `private, no-store` | `s-maxage=300` + `HIT` |
+| Analítica | 0 | 1 vista por ruta + eventos `whatsapp`, `quote-start`, `quote-submit` |
+
+`product/40` (el del precio S/ 1.00) ya muestra "Consultar precio" y un botón
+"Cotizar esta pieza"; el JSON-LD emite `Service`, no un `Product` con oferta.
+
+### Sigue bloqueado (necesita tu mano)
+
+1. **Esquema y datos en Supabase.** Sin login al dashboard o la service role
+   key no se puede: añadir columnas de contacto a `orders`, crear tabla de
+   eventos, corregir el precio S/ 1.00 y vaciar los 4 productos sin precio.
+   Mientras tanto el lead vive en WhatsApp y en el log del contenedor.
+2. **Fotos del proceso.** Sin ellas no hay prueba social real; el hueco de
+   testimonios queda vacío a propósito.
+3. **Flete a Huancayo** y **cliente de los 6 espejos**: los dos siguen en el
+   aire desde la mañana.

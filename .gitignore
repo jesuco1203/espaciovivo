@@ -11,6 +11,9 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 
+# Credenciales de operación (panel de analítica, accesos)
+docs/ACCESOS.md
+
 # Environment variables
 .env
 .env.local
