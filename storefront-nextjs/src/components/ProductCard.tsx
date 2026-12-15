@@ -9,6 +9,7 @@ import MadeToMeasureBadge from "./MadeToMeasureBadge";
 import { FiHeart, FiShoppingCart, FiSearch, FiShare2 } from "react-icons/fi";
 import { resolveImageSrc, PLACEHOLDER } from "@/lib/images";
 import { whatsappUrl } from "@/lib/site";
+import { lowestPrice } from "@/lib/price";
 
 interface Product {
   id: number;
@@ -54,15 +55,12 @@ export default function ProductCard({
       .map((img) => resolveImageSrc(img))
       .find((src) => Boolean(src) && src !== featuredImage) ?? null;
 
-  const minPrice =
-    product.variants.length > 0
-      ? Math.min(...product.variants.map((v) => v.price))
-      : 0;
+  const minPrice = lowestPrice(product.variants);
 
   const handleAddToCart = () => {
     if (product.variants.length === 0) {
       alert(
-        "Este producto no tiene variantes disponibles para añadir al carrito.",
+        "Esta pieza todavía no tiene una medida con precio. Escríbenos y la cotizamos.",
       );
       return;
     }
@@ -143,7 +141,7 @@ export default function ProductCard({
             )}
             <h3 className="product-card-name line-clamp-2">{product.name}</h3>
             <span className="product-card-price">
-              {minPrice > 0
+              {minPrice !== null
                 ? `Desde S/ ${minPrice.toFixed(2)}`
                 : "Consultar precio"}
             </span>
@@ -153,12 +151,12 @@ export default function ProductCard({
 
       {/* Barra de acciones: aparece al pasar el cursor */}
       <div className="product-action-bar" role="group" aria-label="Acciones del producto">
-        {minPrice > 0 ? (
+        {minPrice !== null ? (
           <button
             type="button"
             onClick={handleAddToCart}
-            aria-label="Añadir al carrito"
-            title="Añadir al carrito"
+            aria-label="Añadir a mi selección"
+            title="Añadir a mi selección"
           >
             <FiShoppingCart size={18} />
           </button>

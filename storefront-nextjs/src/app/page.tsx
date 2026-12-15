@@ -1,8 +1,11 @@
-import { createClient } from "@/lib/supabase/server";
+import { createPublicClient } from "@/lib/supabase/public";
 import HomePageContent from "./HomePageContent";
 
+// ISR: el catálogo cambia poco y no depende de la sesión.
+export const revalidate = 300;
+
 export default async function HomePage() {
-  const supabase = await createClient();
+  const supabase = createPublicClient();
   const { data: products, error } = await supabase
     .from("products")
     .select(

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Carrito",
+  title: "Solicita tu cotización",
   robots: { index: false, follow: false },
 };
 

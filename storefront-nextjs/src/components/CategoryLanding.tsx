@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { createClient } from "@/lib/supabase/server";
+import { createPublicClient } from "@/lib/supabase/public";
 import { COVERAGE_NOTE, DISTRICTS, SITE, whatsappUrl } from "@/lib/site";
 import ProductCard from "@/components/ProductCard";
 
@@ -25,7 +25,7 @@ export default async function CategoryLanding({
 }: CategoryLandingProps) {
   let products: any[] = [];
   if (categoryFilter) {
-    const supabase = await createClient();
+    const supabase = createPublicClient();
     const result = await supabase.from("products").select("id,name,category,tag,image_url,storage_key,product_images(storage_key,image_url),variants(id,price,color,size,image_url,storage_key)").eq("category", categoryFilter).limit(12);
     products = result.data ?? [];
   }

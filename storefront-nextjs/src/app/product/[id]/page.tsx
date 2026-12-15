@@ -1,12 +1,16 @@
-import { createClient } from "@/lib/supabase/server";
+import { createPublicClient } from "@/lib/supabase/public";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import ProductOptions from "@/components/ProductOptions";
 import ProductFaq, { productFaqSchema } from "@/components/ProductFaq";
 import { getPublicFromStorageKey, PLACEHOLDER } from "@/lib/images";
 import { SITE } from "@/lib/site";
+import { lowestPrice } from "@/lib/price";
 
 const SITE_URL = "https://espaciovivo.vip";
+
+// Ficha cacheable: el contenido no depende de la sesión del visitante.
+export const revalidate = 300;
 
 type Props = {
   params: { id: string };
@@ -14,7 +18,7 @@ type Props = {
 };
 
 async function getProduct(id: string) {
-  const supabase = await createClient();
+  const supabase = createPublicClient();
   const { data, error } = await supabase
     .from("products")
     .select(
@@ -27,13 +31,7 @@ async function getProduct(id: string) {
   return data;
 }
 
-function lowestPrice(variants: { price: number }[] | null) {
-  const prices = (variants ?? [])
-    .map((v) => Number(v.price))
-    .filter((p) => Number.isFinite(p) && p > 0);
-  if (prices.length === 0) return null;
-  return Math.min(...prices);
-}
+
 
 function absoluteImage(product: {
   image_url: string | null;

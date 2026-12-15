@@ -8,6 +8,7 @@ import { FiHeart } from "react-icons/fi"; // Import heart icon
 import { resolveImageSrc, PLACEHOLDER } from "@/lib/images";
 import MadeToMeasureBadge from "./MadeToMeasureBadge";
 import { SITE, whatsappUrl } from "@/lib/site";
+import { lowestPrice, MIN_VALID_PRICE } from "@/lib/price";
 
 // Corrected types based on user's schema
 type Variant = {
@@ -52,17 +53,28 @@ const colorNameToHex: { [key: string]: string } = {
 export default function ProductOptions({ product }: ProductOptionsProps) {
   const { addToCart } = useCart();
   const { toggleWish, isWishlisted } = useWishlist(); // Add this line
+
+  /**
+   * Variantes con precio real. La base trae piezas con valores de relleno
+   * (por ejemplo S/ 1.00) que no se pueden vender: si no queda ninguna
+   * variante usable, la ficha se comporta como "consultar precio".
+   */
+  const variants = useMemo(
+    () => product.variants.filter((v) => Number(v.price) >= MIN_VALID_PRICE),
+    [product.variants],
+  );
+
   const [isAdded, setIsAdded] = useState(false);
   const [selectedColor, setSelectedColor] = useState<string | null>(
-    product.variants[0]?.color || null,
+    variants[0]?.color || null,
   );
   const [selectedSize, setSelectedSize] = useState<string | null>(
-    product.variants[0]?.size || null,
+    variants[0]?.size || null,
   );
 
   const uniqueColors = useMemo(() => {
     const colors = new Map<string, string>();
-    product.variants.forEach((v) => {
+    variants.forEach((v) => {
       if (v.color && !colors.has(v.color)) {
         colors.set(v.color, colorNameToHex[v.color.toLowerCase()] || "#d1d5db"); // Fallback to gray
       }
@@ -73,12 +85,12 @@ export default function ProductOptions({ product }: ProductOptionsProps) {
   const availableSizesForSelectedColor = useMemo(() => {
     return [
       ...new Set(
-        product.variants
+        variants
           .filter((v) => v.color === selectedColor && v.size)
           .map((v) => v.size!),
       ),
     ];
-  }, [product.variants, selectedColor]);
+  }, [variants, selectedColor]);
 
   useEffect(() => {
     if (selectedColor) {
@@ -98,24 +110,14 @@ export default function ProductOptions({ product }: ProductOptionsProps) {
 
   const selectedVariant = useMemo(() => {
     if (availableSizesForSelectedColor.length === 0 && selectedColor) {
-      return product.variants.find((v) => v.color === selectedColor);
+      return variants.find((v) => v.color === selectedColor);
     }
-    return product.variants.find(
+    return variants.find(
       (v) => v.color === selectedColor && v.size === selectedSize,
     );
-  }, [
-    product.variants,
-    selectedColor,
-    selectedSize,
-    availableSizesForSelectedColor,
-  ]);
+  }, [variants, selectedColor, selectedSize, availableSizesForSelectedColor]);
 
-  const minPrice = useMemo(() => {
-    const prices = product.variants
-      .map((variant) => variant.price)
-      .filter((price) => price > 0);
-    return prices.length > 0 ? Math.min(...prices) : null;
-  }, [product.variants]);
+  const minPrice = useMemo(() => lowestPrice(variants), [variants]);
 
   const featuredImage = useMemo(() => {
     const galleryImage = product.product_images?.find((img) =>
@@ -302,6 +304,19 @@ export default function ProductOptions({ product }: ProductOptionsProps) {
             : "Consultar precio"}
         </div>
 
+        {variants.length === 0 ? (
+          <a
+            href={whatsappUrl(
+              `Hola, quiero cotizar "${product.name}". ¿Me pasan el precio según mis medidas?`,
+            )}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-track="cotizar-pieza"
+            className="block w-full text-center font-bold py-3 px-6 rounded-full bg-[#B08D57] hover:bg-[#96763f] text-gray-900 transition-all duration-300"
+          >
+            Cotizar esta pieza
+          </a>
+        ) : (
         <button
           onClick={handleAddToCart}
           disabled={!selectedVariant || isAdded}
@@ -311,8 +326,9 @@ export default function ProductOptions({ product }: ProductOptionsProps) {
               : "bg-[#B08D57] hover:bg-[#96763f] text-gray-900"
           } disabled:bg-gray-300 disabled:text-gray-600 disabled:cursor-not-allowed`}
         >
-          {isAdded ? "¡Añadido al carrito!" : "Añadir al Carrito"}
+          {isAdded ? "¡Añadido a tu selección!" : "Añadir a mi selección"}
         </button>
+        )}
         <a href={whatsappUrl(`Hola, quiero cotizar "${product.name}"${selectedVariant ? `, variante ${selectedVariant.color ?? ""} ${selectedVariant.size ?? ""}` : ""}.`)} target="_blank" rel="noopener noreferrer" className="mt-3 flex w-full justify-center rounded-full border border-[#1A1A1A] px-6 py-3 font-semibold text-[#1A1A1A] hover:bg-[#F6F3EE]">Cotizar por WhatsApp</a>
       </div>
     </div>

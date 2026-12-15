@@ -7,6 +7,7 @@ import Footer from "@/components/Footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import CartModal from "@/components/CartModal";
 import ScrollReveal from "@/components/ScrollReveal";
+import Analytics from "@/components/Analytics";
 import { Providers } from "@/context/Providers";
 import { SITE } from "@/lib/site";
 
@@ -87,6 +88,7 @@ export default function RootLayout({
         className={`${poppins.variable} font-sans pt-16 bg-[#F6F3EE] min-h-screen`}
       >
         <Providers>
+          <Analytics />
           <Suspense fallback={null}>
             <Header />
           </Suspense>

@@ -54,7 +54,7 @@ export default function CartModal() {
         {/* Modal Body */}
         {cartItems.length === 0 ? (
           <div className="p-8 text-center text-gray-500">
-            <p>Tu carrito está vacío.</p>
+            <p>Tu selección está vacía.</p>
           </div>
         ) : (
           <div className="p-4 flex-grow overflow-y-auto">
@@ -119,7 +119,7 @@ export default function CartModal() {
         {cartItems.length > 0 && (
           <div className="p-4 border-t border-gray-200">
             <div className="flex justify-between items-center mb-4">
-              <span className="text-lg font-bold">Total:</span>
+              <span className="text-lg font-bold">Referencial:</span>
               <span className="text-lg font-bold text-amber-600">
                 S/ {totalPrice.toFixed(2)}
               </span>
@@ -127,9 +127,10 @@ export default function CartModal() {
             <Link
               href="/checkout"
               onClick={closeCart}
+              data-track="quote-cta"
               className="block text-center w-full bg-[#B08D57] hover:bg-[#96763f] text-gray-900 font-bold py-3 px-6 rounded-lg transition-slow"
             >
-              Proceder al Pago
+              Solicitar cotización
             </Link>
           </div>
         )}
