@@ -28,14 +28,38 @@ declare global {
 
 const SCRIPT_ID = "gc-script";
 
-export function trackEvent(event: string, detail?: string) {
-  if (typeof window === "undefined") return;
-  const path = detail ? `${event}/${detail}` : event;
+/**
+ * Eventos que llegan antes que el script (por ejemplo al montar /checkout).
+ * Sin esta cola se pierden en silencio, que es justo el paso del embudo que
+ * interesa medir.
+ */
+const pending: Array<Record<string, unknown>> = [];
+
+function send(vars: Record<string, unknown>) {
   try {
-    window.goatcounter?.count?.({ path, event: true });
+    window.goatcounter?.count?.(vars);
   } catch {
     // La analítica nunca debe romper la interfaz.
   }
+}
+
+function flush() {
+  while (pending.length > 0) {
+    const vars = pending.shift();
+    if (vars) send(vars);
+  }
+}
+
+export function trackEvent(event: string, detail?: string) {
+  if (typeof window === "undefined") return;
+  const path = detail ? `${event}/${detail}` : event;
+  const vars = { path, event: true };
+  if (window.goatcounter?.count) {
+    send(vars);
+    return;
+  }
+  pending.push(vars);
+  whenReady(flush);
 }
 
 /** Ejecuta el callback en cuanto `count.js` esté disponible. */
