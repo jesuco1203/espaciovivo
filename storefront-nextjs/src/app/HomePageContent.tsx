@@ -6,7 +6,7 @@ import Image from "next/image";
 import HeroCinematic from "@/components/HeroCinematic";
 import MainContent from "./MainContent";
 import { useUI } from "@/context/UIContext";
-import { SITE } from "@/lib/site";
+import { SITE, whatsappUrl } from "@/lib/site";
 
 interface Product {
   id: number;
@@ -32,43 +32,6 @@ interface HomePageContentProps {
 
 export default function HomePageContent({ products }: HomePageContentProps) {
   const { activeSection } = useUI();
-  const [email, setEmail] = useState("");
-  const [message, setMessage] = useState("");
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [isError, setIsError] = useState(false);
-
-  const handleNewsletterSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setMessage("");
-    setIsError(false);
-    setIsSubmitting(true);
-
-    try {
-      const response = await fetch("/api/newsletter", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({ email }),
-      });
-
-      const data = await response.json();
-
-      if (!response.ok) {
-        setIsError(true);
-        setMessage(data.error || "Error al suscribirse.");
-      } else {
-        setMessage("¡Gracias por suscribirte!");
-        setEmail(""); // Clear the input
-      }
-    } catch (error) {
-      setIsError(true);
-      setMessage("Error de conexión. Inténtalo de nuevo.");
-    } finally {
-      setIsSubmitting(false);
-    }
-  };
-
   return (
     <>
       <div className="scroll-progress" aria-hidden="true" />
@@ -206,95 +169,6 @@ export default function HomePageContent({ products }: HomePageContentProps) {
           </div>
         </div>
       </section>
-        <section className="py-16">
-          <div className="container mx-auto px-4">
-            <h2 className="title-font text-3xl font-bold text-center mb-12">
-              Lo que dicen nuestros clientes
-            </h2>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              <div className="bg-white p-6 rounded-lg shadow-sm">
-                <div className="flex items-center mb-4 text-amber-500">
-                  <i className="fas fa-star"></i>
-                  <i className="fas fa-star"></i>
-                  <i className="fas fa-star"></i>
-                  <i className="fas fa-star"></i>
-                  <i className="fas fa-star"></i>
-                </div>
-                <p className="text-gray-600 mb-4">
-                  &quot;La mampara que encargué superó mis expectativas. Calidad y
-                  diseño impecables. El servicio al cliente fue excelente.&quot;
-                </p>
-                <div className="flex items-center">
-                  <Image
-                    src="/images/testimonials/maria.webp"
-                    alt="María González"
-                    width={40}
-                    height={40}
-                    className="w-10 h-10 rounded-full mr-3"
-                  />
-                  <div>
-                    <h4 className="font-medium">María González</h4>
-                    <p className="text-gray-500 text-sm">Lima</p>
-                  </div>
-                </div>
-              </div>
-              <div className="bg-white p-6 rounded-lg shadow-sm">
-                <div className="flex items-center mb-4 text-amber-500">
-                  <i className="fas fa-star"></i>
-                  <i className="fas fa-star"></i>
-                  <i className="fas fa-star"></i>
-                  <i className="fas fa-star"></i>
-                  <i className="fas fa-star-half-alt"></i>
-                </div>
-                <p className="text-gray-600 mb-4">
-                  &quot;El espejo decorativo es tal como en la foto. Llegó muy bien
-                  empaquetado y antes de lo esperado. Definitivamente volveré a
-                  comprar.&quot;
-                </p>
-                <div className="flex items-center">
-                  <Image
-                    src="/images/testimonials/carlos.webp"
-                    alt="Carlos Martínez"
-                    width={40}
-                    height={40}
-                    className="w-10 h-10 rounded-full mr-3"
-                  />
-                  <div>
-                    <h4 className="font-medium">Carlos Martínez</h4>
-                    <p className="text-gray-500 text-sm">Arequipa</p>
-                  </div>
-                </div>
-              </div>
-              <div className="bg-white p-6 rounded-lg shadow-sm">
-                <div className="flex items-center mb-4 text-amber-500">
-                  <i className="fas fa-star"></i>
-                  <i className="fas fa-star"></i>
-                  <i className="fas fa-star"></i>
-                  <i className="fas fa-star"></i>
-                  <i className="fas fa-star"></i>
-                </div>
-                <p className="text-gray-600 mb-4">
-                  &quot;El servicio de diseño a medida fue increíble. Me ayudaron a
-                  crear la estantería perfecta para mi sala. ¡Encantada con el
-                  resultado!.&quot;
-                </p>
-                <div className="flex items-center">
-                  <Image
-                    src="/images/testimonials/laura.webp"
-                    alt="Laura Sánchez"
-                    width={40}
-                    height={40}
-                    className="w-10 h-10 rounded-full mr-3"
-                  />
-                  <div>
-                    <h4 className="font-medium">Laura Sánchez</h4>
-                    <p className="text-gray-500 text-sm">Trujillo</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
         {activeSection === "inspiracion" && (
           <section id="inspiracion" className="py-16 bg-white">
             <div className="container mx-auto px-4">
@@ -302,8 +176,19 @@ export default function HomePageContent({ products }: HomePageContentProps) {
                 Síguenos en Instagram
               </h2>
               <p className="text-gray-600 text-center max-w-2xl mx-auto mb-12">
-                Inspírate con nuestros diseños y comparte cómo decoras tus
-                espacios con nuestros productos usando #EspacioVivo
+                Piezas instaladas, detalles de taller y proyectos recientes.
+                Todo lo que hacemos, al día.
+              </p>
+              <p className="text-center mb-10">
+                <a
+                  href={SITE.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-track="instagram-home"
+                  className="inline-block bg-[#1A1A1A] hover:bg-[#B08D57] text-white px-8 py-3 rounded-full font-medium transition-slow"
+                >
+                  Ver @espaciovivo.vip en Instagram
+                </a>
               </p>
               <div className="instagram-feed">
                 <div className="relative aspect-[1/1] overflow-hidden rounded-lg">
@@ -382,25 +267,23 @@ export default function HomePageContent({ products }: HomePageContentProps) {
       <section className="py-16 bg-[#EFEBE3] text-[#1A1A1A]">
         <div className="container mx-auto px-4 text-center">
           <h2 className="title-font text-3xl font-bold mb-4">
-            Suscríbete a nuestro newsletter
+            ¿Tienes una idea en mente?
           </h2>
           <p className="max-w-2xl mx-auto mb-8">
-            Recibe inspiración, promociones exclusivas y novedades directamente
-            en tu correo.
+            Mándanos una foto del espacio y las medidas. Te respondemos con
+            precio, acabado y fecha de instalación. Sin compromiso.
           </p>
-          <form className="max-w-md mx-auto flex flex-nowrap">
-            <input
-              type="email"
-              placeholder="Tu correo electrónico"
-              className="w-full px-4 py-3 rounded-l-full focus:outline-none text-gray-800 bg-white"
-            />
-            <button
-              type="submit"
-              className="bg-[#1A1A1A] hover:bg-[#B08D57] text-white px-6 py-3 rounded-r-full font-medium transition-slow"
-            >
-              Suscribirse
-            </button>
-          </form>
+          <a
+            href={whatsappUrl(
+              "Hola, quiero cotizar un proyecto a medida. Les envío una foto del espacio.",
+            )}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-track="contacto-home"
+            className="bg-[#1A1A1A] hover:bg-[#B08D57] text-white px-8 py-3 rounded-full font-medium transition-slow inline-block"
+          >
+            Enviar una foto por WhatsApp
+          </a>
         </div>
       </section>
 
