@@ -97,6 +97,14 @@ export default function Footer() {
                   Estructuras metálicas
                 </a>
               </li>
+              <li>
+                <a
+                  href="/para-profesionales"
+                  className="text-gray-400 hover:text-white transition-slow"
+                >
+                  Para arquitectos e interioristas
+                </a>
+              </li>
             </ul>
           </div>
           <div>
@@ -108,6 +116,14 @@ export default function Footer() {
                   className="text-gray-400 hover:text-white transition-slow"
                 >
                   Sobre nosotros
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/guias"
+                  className="text-gray-400 hover:text-white transition-slow"
+                >
+                  Guías de medidas y precios
                 </a>
               </li>
               <li>
