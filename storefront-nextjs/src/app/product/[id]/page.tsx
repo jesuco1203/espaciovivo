@@ -72,11 +72,20 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return { title: "Producto no encontrado | Espacio Vivo" };
   }
 
-  const category = product.category ? ` — ${product.category}` : "";
-  const title = `${product.name}${category} | A medida en Lima | Espacio Vivo`;
-  const description =
-    product.description?.slice(0, 155) ??
-    `${product.name} fabricado a medida en Lima por Espacio Vivo. Cotiza medidas y acabados por WhatsApp.`;
+  /**
+   * El título lleva el precio "desde" porque es lo que decide el clic en la
+   * página 2: sin cifra, la ficha compite con tiendas que sí la muestran.
+   */
+  const from = lowestPrice(product.variants);
+  const title =
+    product.name.length <= 34 && from !== null
+      ? `${product.name} a medida | Desde S/ ${from.toFixed(0)}`
+      : `${product.name} a medida | Espacio Vivo`;
+
+  const base = `${product.name} a medida en Lima.`;
+  const price = from !== null ? ` Desde S/ ${from.toFixed(0)}.` : "";
+  const tail = ` Entrega en 3 a 7 días, garantía de 1 año y cotización por WhatsApp.`;
+  const description = `${base}${price}${tail}`;
 
   return {
     title,
