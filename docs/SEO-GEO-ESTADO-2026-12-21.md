@@ -156,3 +156,48 @@ Si a los 30 días no hay 15 clics, el problema es de contenido, no de técnica.
 Nota: la analítica tiene todavía mis visitas de prueba del 15 de diciembre
 (`/__probe3`, `quote-start` sin persona). Conviene limpiarlas para arrancar
 la medición en cero.
+
+---
+
+## Ejecutado (21 dic, mismo día)
+
+### P0 — completo
+
+| Acción | Estado | Verificado |
+|---|---|---|
+| `/llms.txt` como texto plano | ✅ | `content-type: text/plain`, 67 líneas |
+| Títulos de landings con precio | ✅ | "Mamparas a Medida en Lima \| Desde S/ 400" |
+| Títulos de fichas con precio | ✅ | "Espejo Iban a medida desde S/ 1000" (34–60 car.) |
+| Descripciones de fichas | ✅ | 110–136 car., con plazo y garantía |
+| Imágenes en fichas | Ya estaban | 0 productos sin imagen |
+
+### P1 — 7 guías + índice + página para profesionales
+
+Todas con `Article` + `FAQPage` + `BreadcrumbList`, respuesta directa en el
+primer párrafo (formato que se cita) y CTA medible (`guia-whatsapp`,
+`guia-cotizador`).
+
+- `/guias/cuanto-cuesta-mampara-vidrio-templado-lima`
+- `/guias/como-medir-espejo-a-medida`
+- `/guias/espejo-para-bano-pequeno`
+- `/guias/mampara-corrediza-plegable-fija`
+- `/guias/vidrio-templado-8mm-vs-10mm`
+- `/guias/espejo-con-luz-led`
+- `/guias/espejo-con-marco-de-metal`
+- `/para-profesionales` (arquitectos, interioristas, constructoras)
+
+Sitemap: 45 → **54 URLs**. Footer enlaza guías y profesionales.
+
+### Hecho en Search Console
+
+- Sitemap reenviado (Google relee automáticamente; el estado sigue "Correcto").
+- **Indexación solicitada** de la guía de precios (la de mayor intención de compra).
+  Resto de guías: llegan vía sitemap en los próximos días.
+
+### Lo que queda y depende de terceros
+
+1. **Enlaces externos** (el freno real): Pinterest, 3–5 estudios que enlacen, y
+   revisar directorios uno por uno. Nada de esto se puede crear sin tu cuenta.
+2. **Precio de los 4 productos sin precio** (`Aesthetic`, `Calem`, `Aurora`,
+   `Ducha corredizo`): necesito el dato tuyo, no lo invento.
+3. **Google Ads**: requiere cuenta y método de pago.
