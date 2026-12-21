@@ -79,10 +79,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const from = lowestPrice(product.variants);
 
   // Nombres largos rompen el título en los resultados: se acortan con elipsis.
+  const cleanName = product.name.trim().replace(/\s+/g, " ");
   const shortName =
-    product.name.length > 40
-      ? `${product.name.slice(0, 38).trimEnd()}…`
-      : product.name;
+    cleanName.length > 40 ? `${cleanName.slice(0, 38).trimEnd()}…` : cleanName;
 
   const title =
     from !== null
