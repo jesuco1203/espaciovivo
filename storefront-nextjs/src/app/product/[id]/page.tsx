@@ -77,15 +77,22 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
    * página 2: sin cifra, la ficha compite con tiendas que sí la muestran.
    */
   const from = lowestPrice(product.variants);
-  const title =
-    product.name.length <= 34 && from !== null
-      ? `${product.name} a medida | Desde S/ ${from.toFixed(0)}`
-      : `${product.name} a medida | Espacio Vivo`;
 
-  const base = `${product.name} a medida en Lima.`;
+  // Nombres largos rompen el título en los resultados: se acortan con elipsis.
+  const shortName =
+    product.name.length > 40
+      ? `${product.name.slice(0, 38).trimEnd()}…`
+      : product.name;
+
+  const title =
+    from !== null
+      ? `${shortName} a medida desde S/ ${from.toFixed(0)}`
+      : `${shortName} a medida | Espacio Vivo`;
+
   const price = from !== null ? ` Desde S/ ${from.toFixed(0)}.` : "";
-  const tail = ` Entrega en 3 a 7 días, garantía de 1 año y cotización por WhatsApp.`;
-  const description = `${base}${price}${tail}`;
+  const description =
+    `${shortName} a medida en Lima.${price}` +
+    " Entrega en 3 a 7 días con garantía de 1 año. Cotiza por WhatsApp.";
 
   return {
     title,
